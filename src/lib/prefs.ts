@@ -11,6 +11,10 @@ export type Prefs = {
   tickOnboarding: boolean;
   /** Tick-tock with the Life screen countdown. Off unless turned on (CLAUDE.md). */
   tickLife: boolean;
+  /** Short sounds for moments that matter: a reveal, "We talked", a saved plan (src/lib/sounds.ts). On unless turned off. */
+  sounds: boolean;
+  /** Quiet piano under the opening sequence. Off unless turned on. */
+  music: boolean;
   /** Words instead of years, weeks, ages and counts on Life, Loves, Today and the reveal. Off unless turned on (CLAUDE.md). */
   hideNumbers: boolean;
   /** Language picked on the You screen; null follows the device. */
@@ -37,6 +41,8 @@ const KEY = 'mm.prefs.v1';
 const DEFAULTS: Prefs = {
   tickOnboarding: true,
   tickLife: false,
+  sounds: true,
+  music: false,
   hideNumbers: false,
   language: null,
   lastSeen: 0,

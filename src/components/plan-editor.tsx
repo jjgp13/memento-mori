@@ -27,6 +27,7 @@ import {
   type Plan,
   type Weekday,
 } from '@/lib/plans';
+import { playEffect } from '@/lib/sounds';
 
 const LAST_SLOT = 23 * 60 + 45;
 
@@ -130,7 +131,10 @@ export function PlanEditor<P extends Plan>({
       {note}
 
       <View style={styles.row}>
-        <Button title={pt.save} disabled={!plan.action.trim()} onPress={() => onSave({ ...plan, anchor: plan.anchor?.trim() || undefined, action: plan.action.trim() })} style={styles.flex} />
+        <Button title={pt.save} disabled={!plan.action.trim()} onPress={() => {
+            playEffect('plan');
+            onSave({ ...plan, anchor: plan.anchor?.trim() || undefined, action: plan.action.trim() });
+          }} style={styles.flex} />
         <Button title={pt.cancel} variant="link" onPress={onCancel} />
       </View>
     </Animated.View>

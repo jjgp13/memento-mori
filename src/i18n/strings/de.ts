@@ -808,6 +808,19 @@ export const de: Strings = {
     someoneYouLove: 'einen Menschen, den du liebst',
     readIn: (translator: string) => `In der Übersetzung von ${translator} lesen`,
     ourTranslation: (translator: string, year: string) => `Unsere Übersetzung, nach der englischen von ${translator} (${year})`,
+    listen: 'Anhören',
+    stopListening: 'Stopp',
+    listenA11y: 'Diesen Text vorlesen lassen',
+  },
+  sounds: {
+    heading: 'Töne',
+    effects: 'Töne für Momente, die zählen',
+    effectsNote:
+      'Eine leise Klangschale am Ende jedes Teils der Begrüßung, ein Glockenspiel, wenn du festhältst, dass ihr gesprochen habt, ein Klopfen, wenn du einen Plan speicherst. Sie folgen dem Stummschalter deines Telefons.',
+    music: 'Musik beim Öffnen',
+    musicNote: 'Ruhiges Klavier unter der Zahl und den Worten des Tages. Aus, außer du schaltest sie ein.',
+    voiceNote:
+      '„Anhören“ liest einen Text mit einer computergenerierten Stimme vor, vorerst auf Englisch. Das spielt auch bei eingeschaltetem Stummschalter, weil du darum gebeten hast.',
   },
   opening: {
     lookBack: 'Zurückblicken',

@@ -805,6 +805,19 @@ export const pt: Strings = {
     someoneYouLove: 'alguém que você ama',
     readIn: (translator: string) => `Leia na tradução de ${translator}`,
     ourTranslation: (translator: string, year: string) => `Tradução nossa, a partir da versão inglesa de ${translator} (${year})`,
+    listen: 'Ouvir',
+    stopListening: 'Parar',
+    listenA11y: 'Ouvir este trecho lido em voz alta',
+  },
+  sounds: {
+    heading: 'Sons',
+    effects: 'Sons para os momentos que importam',
+    effectsNote:
+      'Um sino suave ao fim de cada parte das boas-vindas, um carrilhão quando você registra que conversou com alguém, uma batidinha quando salva um plano. Eles respeitam o modo silencioso do seu celular.',
+    music: 'Música ao abrir o app',
+    musicNote: 'Piano tranquilo sob a contagem e as palavras de hoje. Desligada, a menos que você ative.',
+    voiceNote:
+      '“Ouvir” lê um trecho em voz alta com uma voz gerada por computador, por enquanto em inglês. Toca mesmo no modo silencioso, já que você pediu.',
   },
   opening: {
     lookBack: 'Olhe para trás',

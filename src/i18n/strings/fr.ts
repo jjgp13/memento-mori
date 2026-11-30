@@ -804,6 +804,19 @@ export const fr: Strings = {
     someoneYouLove: 'quelqu’un que tu aimes',
     readIn: (translator: string) => `À lire dans la traduction de ${translator}`,
     ourTranslation: (translator: string, year: string) => `Notre traduction, d'après la version anglaise de ${translator} (${year})`,
+    listen: 'Écouter',
+    stopListening: 'Arrêter',
+    listenA11y: 'Écouter ce passage lu à voix haute',
+  },
+  sounds: {
+    heading: 'Sons',
+    effects: 'Des sons pour les moments qui comptent',
+    effectsNote:
+      'Une cloche douce à la fin de chaque partie de l’accueil, un carillon quand tu notes que tu as parlé à quelqu’un, un petit coup quand tu enregistres un plan. Ils respectent le mode silencieux de ton téléphone.',
+    music: 'Musique à l’ouverture',
+    musicNote: 'Un piano calme sous le compte et les mots du jour. Désactivée sauf si tu l’actives.',
+    voiceNote:
+      '« Écouter » lit un passage à voix haute avec une voix générée par ordinateur, en anglais pour l’instant. Le son passe même en mode silencieux, puisque tu l’as demandé.',
   },
   opening: {
     lookBack: 'Regarder en arrière',
