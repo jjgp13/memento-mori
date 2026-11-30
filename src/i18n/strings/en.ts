@@ -843,6 +843,21 @@ export const en = {
     readIn: (translator: string) => `Read it in ${translator}'s translation`,
     /** Under a quote we translated ourselves from the English translation the library quotes. */
     ourTranslation: (translator: string, year: string) => `Our translation, from ${translator}'s English (${year})`,
+    /** The button that reads today's passage aloud (bundled audio, English only for now). */
+    listen: 'Listen',
+    stopListening: 'Stop',
+    listenA11y: 'Listen to this passage, read aloud',
+  },
+  /** The You screen's sound settings (src/lib/sounds.ts). */
+  sounds: {
+    heading: 'Sounds',
+    effects: 'Sounds for moments that matter',
+    effectsNote:
+      'A soft bell as each part of the welcome ends, a chime when you log that you talked to someone, a knock when you save a plan. They follow your phone’s silent switch.',
+    music: 'Music when the app opens',
+    musicNote: 'Quiet piano under today’s count and words. Off unless you turn it on.',
+    voiceNote:
+      '“Listen” reads a passage aloud in a computer-generated voice, in English for now. It plays even with the silent switch on, since you asked for it.',
   },
   opening: {
     lookBack: 'Look back',

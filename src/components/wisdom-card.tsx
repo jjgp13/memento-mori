@@ -1,5 +1,6 @@
 import { Linking, Pressable, StyleSheet, View, type StyleProp, type TextStyle } from 'react-native';
 
+import { ListenButton } from '@/components/listen-button';
 import { ThemedText, type ThemedTextProps } from '@/components/themed-text';
 import { useTheme } from '@/hooks/use-theme';
 import { useLang, useT } from '@/i18n';
@@ -7,6 +8,7 @@ import { todaysQuestion, todaysQuote } from '@/lib/daily';
 import type { Love } from '@/lib/loves';
 import type { Profile } from '@/lib/profile';
 import { personalize, useTodaysWisdom, wisdomCite, wisdomSource, wisdomText } from '@/lib/wisdom';
+import { WISDOM_AUDIO } from '@/lib/wisdom-audio';
 
 type Props = {
   profile: Profile;
@@ -53,6 +55,8 @@ export function TodaysWords({ profile, now, love, questionType = 'default', ques
   const source = wisdomSource(entry, t);
   const cite = retold ? w.retoldFrom(wisdomCite(entry, lang)) : wisdomCite(entry, lang);
   const fill = (text: string) => personalize(text, profile, now, t, love);
+  // Recorded in English only so far (docs/sounds.md); other languages read their own translation.
+  const audio = lang === 'en' ? WISDOM_AUDIO[entry.id] : undefined;
 
   return (
     <View style={styles.root}>
@@ -78,6 +82,7 @@ export function TodaysWords({ profile, now, love, questionType = 'default', ques
             {source.label} ↗
           </ThemedText>
         </Pressable>
+        {audio ? <ListenButton key={entry.id} source={audio} /> : null}
       </View>
       <ThemedText type={questionType} style={questionStyle}>
         {fill(entry.question)}

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, { FadeOut } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -18,6 +18,7 @@ import { impactAgency, todaysImpact } from '@/lib/daily';
 import { gentleCount } from '@/components/todays-count';
 import { usePrefs } from '@/lib/prefs';
 import type { Profile } from '@/lib/profile';
+import { startOpeningMusic, stopOpeningMusic } from '@/lib/sounds';
 
 /**
  * Every open: today's count (often someone they love), then words from someone who lived before us
@@ -30,6 +31,11 @@ export function OpeningSequence({ profile, onClose }: { profile: Profile; onClos
   const [now] = useState(() => Date.now());
   const [index, setIndex] = useState(0);
   const { hideNumbers: hide } = usePrefs();
+  // Quiet piano while it's open, if they turned it on (You screen); fades out as it closes.
+  useEffect(() => {
+    startOpeningMusic();
+    return stopOpeningMusic;
+  }, []);
 
   const impact = todaysImpact(profile, t, now);
   const agency = impactAgency(profile, impact, now);

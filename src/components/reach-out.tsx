@@ -8,6 +8,7 @@ import { dayOfYear } from '@/lib/daily';
 import { REACHING_OUT } from '@/lib/evidence';
 import { useT } from '@/i18n';
 import { lastContact, sinceLabel, withContact, type Love } from '@/lib/loves';
+import { playEffect } from '@/lib/sounds';
 
 /** Opens their messages app with a gentle opener; without a number, the share sheet picks the app. */
 async function message(love: Love, text: string) {
@@ -51,6 +52,7 @@ export function ReachOut({ love, onChange, compact }: { love: Love; onChange: (n
           disabled={logged}
           accessibilityLabel={t.reach.logA11y(love.name)}
           onPress={() => {
+            playEffect('talked');
             onChange(withContact(love));
             setLogged(true);
           }}

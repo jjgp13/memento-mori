@@ -773,6 +773,19 @@ export const ja: Strings = {
     someoneYouLove: '大切な人',
     readIn: (translator: string) => `${translator} の翻訳で読む`,
     ourTranslation: (translator: string, year: string) => `${translator} の英訳（${year}）からの私たちの訳`,
+    listen: '聞く',
+    stopListening: '停止',
+    listenA11y: 'この一節の朗読を聞く',
+  },
+  sounds: {
+    heading: 'サウンド',
+    effects: '大切な瞬間のサウンド',
+    effectsNote:
+      'はじめの各パートの終わりにやわらかなおりんの音、誰かと話したと記録したときに風鈴の音、プランを保存したときに小さなノック音。どれもスマートフォンのマナーモードに従います。',
+    music: 'アプリを開いたときの音楽',
+    musicNote: '今日の数と言葉の下で流れる静かなピアノ。オンにしない限りオフです。',
+    voiceNote:
+      '「聞く」は一節をコンピューターで生成した声で読み上げます。今は英語のみです。自分で選んだ操作なので、マナーモードでも再生されます。',
   },
   opening: {
     lookBack: 'ふりかえる',

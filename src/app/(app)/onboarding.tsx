@@ -56,6 +56,7 @@ import {
 } from '@/lib/model';
 import { setPref, usePrefs } from '@/lib/prefs';
 import { saveProfile, useProfile, type Profile } from '@/lib/profile';
+import { playEffect } from '@/lib/sounds';
 import { shareOfWaking, swapSuggestion, yearsLeft, yearsOfHours } from '@/lib/time-use';
 import { MAX_VALUES, VALUES, type ValueKey } from '@/lib/values';
 
@@ -214,6 +215,11 @@ export default function OnboardingScreen() {
     }, reduced ? 200 : 1900);
     return () => clearTimeout(t);
   }, [step, reduced]);
+
+  // A soft singing bowl as a chapter ends on what the answers mean (going forward, not coming back to it).
+  useEffect(() => {
+    if (direction === 1 && CHAPTERS.some((c) => c.reveal === step)) playEffect('reveal');
+  }, [step, direction]);
 
   // One progress bar per chapter, each full once its reveal is reached.
   const segments = CHAPTERS.flatMap((c) => {

@@ -26,7 +26,7 @@ export default function YouScreen() {
   const t = useT();
   const a = t.account;
   const { session } = useAuth();
-  const { hideNumbers } = usePrefs();
+  const { hideNumbers, sounds, music } = usePrefs();
   const [confirming, setConfirming] = useState(false);
   const [deleting, setDeleting] = useState(false);
   /** The server couldn't erase the account; nothing has been deleted yet. */
@@ -126,6 +126,15 @@ export default function YouScreen() {
         </View>
 
         <View style={[styles.card, { backgroundColor: theme.surface, borderColor: theme.line }]}>
+          <ThemedText type="heading">{t.sounds.heading}</ThemedText>
+          <PrefSwitch label={t.sounds.effects} value={sounds} onChange={(on) => setPref('sounds', on)} />
+          <ThemedText type="small">{t.sounds.effectsNote}</ThemedText>
+          <PrefSwitch label={t.sounds.music} value={music} onChange={(on) => setPref('music', on)} />
+          <ThemedText type="small">{t.sounds.musicNote}</ThemedText>
+          <ThemedText type="small">{t.sounds.voiceNote}</ThemedText>
+        </View>
+
+        <View style={[styles.card, { backgroundColor: theme.surface, borderColor: theme.line }]}>
           <ThemedText type="heading">{t.language.heading}</ThemedText>
           <LanguagePicker />
           <ThemedText type="small">{t.language.note}</ThemedText>
@@ -184,6 +193,23 @@ export default function YouScreen() {
         <SupportLine />
       </ScrollView>
     </SafeAreaView>
+  );
+}
+
+function PrefSwitch({ label, value, onChange }: { label: string; value: boolean; onChange: (on: boolean) => void }) {
+  const theme = useTheme();
+  return (
+    <View style={styles.row}>
+      <ThemedText style={styles.flex}>{label}</ThemedText>
+      <Switch
+        value={value}
+        onValueChange={onChange}
+        accessibilityLabel={label}
+        trackColor={{ false: theme.line, true: theme.accent }}
+        thumbColor={theme.fg}
+        {...{ activeThumbColor: theme.fg }}
+      />
+    </View>
   );
 }
 

@@ -800,6 +800,19 @@ export const id: Strings = {
     someoneYouLove: 'seseorang yang kamu sayangi',
     readIn: (translator: string) => `Baca dalam terjemahan ${translator}`,
     ourTranslation: (translator: string, year: string) => `Terjemahan kami, dari terjemahan bahasa Inggris ${translator} (${year})`,
+    listen: 'Dengarkan',
+    stopListening: 'Berhenti',
+    listenA11y: 'Dengarkan bagian ini dibacakan',
+  },
+  sounds: {
+    heading: 'Suara',
+    effects: 'Suara untuk momen yang berarti',
+    effectsNote:
+      'Bunyi mangkuk yang lembut di akhir setiap bagian sambutan, denting lonceng saat kamu mencatat bahwa kamu sudah berbicara dengan seseorang, ketukan pelan saat kamu menyimpan rencana. Semuanya mengikuti mode senyap ponselmu.',
+    music: 'Musik saat aplikasi dibuka',
+    musicNote: 'Piano yang tenang di bawah hitungan dan kata-kata hari ini. Mati kecuali kamu menyalakannya.',
+    voiceNote:
+      '“Dengarkan” membacakan sebuah bagian dengan suara buatan komputer, untuk sekarang dalam bahasa Inggris. Suara tetap diputar meski mode senyap menyala, karena kamu yang memintanya.',
   },
   opening: {
     lookBack: 'Menengok ke belakang',

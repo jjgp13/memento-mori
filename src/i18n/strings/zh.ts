@@ -766,6 +766,19 @@ export const zh: Strings = {
     someoneYouLove: '你爱的人',
     readIn: (translator: string) => `阅读 ${translator} 的译本`,
     ourTranslation: (translator: string, year: string) => `我们的译文，译自 ${translator} 的英译本（${year}）`,
+    listen: '收听',
+    stopListening: '停止',
+    listenA11y: '收听这段文字的朗读',
+  },
+  sounds: {
+    heading: '声音',
+    effects: '重要时刻的声音',
+    effectsNote:
+      '欢迎的每一部分结束时一声轻柔的颂钵，记下和某人聊过时一串风铃声，保存计划时一声轻敲。它们会遵循手机的静音开关。',
+    music: '打开应用时的音乐',
+    musicNote: '在今天的数字和话语下响起的安静钢琴。默认关闭，除非你打开。',
+    voiceNote:
+      '“收听”会用电脑合成的声音朗读一段文字，目前只有英文。即使静音开关打开也会播放，因为这是你主动选择的。',
   },
   opening: {
     lookBack: '回望',

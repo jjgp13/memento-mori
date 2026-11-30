@@ -1,4 +1,5 @@
-# Regenerates assets/sounds/tick.wav and tock.wav: python scripts/make-clock-sounds.py assets/sounds
+# The old synthesized tick and tock (python scripts/make-clock-sounds.py <dir>), kept as a fallback that needs no
+# account. The app now plays ElevenLabs takes (assets/sounds/manifest.json, docs/sounds.md) and doesn't load these.
 # Synthesizes an old mechanical clock's tick and tock: a sharp noise click plus a short, damped
 # metallic ring. Deterministic (seeded) so rebuilding gives identical files.
 import math, random, struct, sys, wave
